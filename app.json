@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "CarbonCap",
+    "slug": "carboncap",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0F0D"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0F0D"
+      },
+      "package": "com.carboncap.app",
+      "permissions": [
+        "android.permission.NFC"
+      ]
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.carboncap.app",
+      "infoPlist": {
+        "NFCReaderUsageDescription": "CarbonCap uses NFC to scan capsule tags"
+      }
+    },
+    "plugins": [
+      [
+        "react-native-nfc-manager",
+        {
+          "selectIdentifiers": [],
+          "systemCodes": []
+        }
+      ]
+    ]
+  }
+}
