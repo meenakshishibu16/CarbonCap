@@ -28,12 +28,25 @@
         "NFCReaderUsageDescription": "CarbonCap uses NFC to scan capsule tags"
       }
     },
+    "extra": {
+      "eas": {
+        "projectId": "fcf56b9a-c40d-4b03-8c1d-327d282ec604"
+      }
+    },
     "plugins": [
       [
         "react-native-nfc-manager",
         {
           "selectIdentifiers": [],
           "systemCodes": []
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "2.0.21"
+          }
         }
       ]
     ]
