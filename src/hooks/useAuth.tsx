@@ -1,15 +1,15 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, getCurrentUser } from '../services/auth';
+import auth from '@react-native-firebase/auth';
 
 interface AuthCtx { user: any; loading: boolean; }
 const AuthContext = createContext<AuthCtx>({ user: null, loading: true });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<any>(getCurrentUser());
+  const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(u => { setUser(u); setLoading(false); });
+    const unsub = auth().onAuthStateChanged(u => { setUser(u); setLoading(false); });
     return unsub;
   }, []);
 
