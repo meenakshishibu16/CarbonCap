@@ -17,7 +17,6 @@
         "backgroundColor": "#0A0F0D"
       },
       "package": "com.carboncap.app",
-      "googleServicesFile": "./google-services.json",
       "permissions": [
         "android.permission.NFC"
       ]
@@ -35,7 +34,6 @@
       }
     },
     "plugins": [
-      "@react-native-firebase/app",
       [
         "react-native-nfc-manager",
         {
