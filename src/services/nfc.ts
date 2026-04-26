@@ -3,9 +3,12 @@ import { Platform } from 'react-native';
 
 export async function initNfc(): Promise<boolean> {
   try {
-    await NfcManager.start();
+    if (Platform.OS === 'android') {
+      await NfcManager.start();
+    }
     return await NfcManager.isSupported();
-  } catch {
+  } catch (e) {
+    console.warn('NFC init failed:', e);
     return false;
   }
 }
