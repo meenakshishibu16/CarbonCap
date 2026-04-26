@@ -35,6 +35,14 @@
     },
     "plugins": [
       [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "2.0.21"
+          }
+        }
+      ],
+      [
         "react-native-nfc-manager",
         {
           "selectIdentifiers": [],
