@@ -39,6 +39,12 @@
     "plugins": [
       "@react-native-firebase/app",
       [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow CarbonCap to use your location to find nearby capsules."
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {
