@@ -4,7 +4,7 @@ import { getCurrentUser } from './auth';
 export type UnlockResult = { success: true } | { success: false; reason: string };
 
 // Set this to your ESP32's local IP address
-const ESP32_BASE_URL = 'http://192.168.1.100';
+const ESP32_BASE_URL = 'http://10.200.147.15';
 
 export async function unlockCapsule(capsuleId: string): Promise<UnlockResult> {
   const user = getCurrentUser();
