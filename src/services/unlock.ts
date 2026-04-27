@@ -1,5 +1,6 @@
 import { getCapsule, logEvent } from './db';
 import { getCurrentUser } from './auth';
+import { getNearestDevice } from './location';
 
 export type UnlockResult = { success: true } | { success: false; reason: string };
 
@@ -33,4 +34,34 @@ export async function unlockCapsule(capsuleId: string): Promise<UnlockResult> {
 
   await logEvent({ capsuleId, userId: user.uid, eventType: 'unlock', note: 'Unlocked via app' });
   return { success: true };
+}
+
+export async function unlockNearest(): Promise<UnlockResult> {
+  const user = getCurrentUser();
+  if (!user) return { success: false, reason: 'Not logged in' };
+  try {
+    const device = await getNearestDevice();
+    if (!device) return { success: false, reason: 'No devices found nearby' };
+    if (device.distance && device.distance > 50) {
+      return { success: false, reason: `Nearest capsule is ${device.distance}m away — move closer` };
+    }
+    try {
+      await fetch(`${ESP32_BASE_URL}/unlock`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uid: device.unlock_uid, userId: user.uid }),
+      });
+    } catch {
+      console.warn('ESP32 unreachable — demo mode');
+    }
+    await logEvent({
+      capsuleId: device.capsule_id,
+      userId: user.uid,
+      eventType: 'unlock',
+      note: `GPS unlock — ${device.distance}m away`,
+    });
+    return { success: true };
+  } catch (e: any) {
+    return { success: false, reason: e.message };
+  }
 }

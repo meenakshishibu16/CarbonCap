@@ -4,7 +4,7 @@ import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/nativ
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius, STATUS_COLORS, STATUS_LABELS } from '../theme';
 import { getCapsule, getCapsuleLogs, getUserCapsules, subscribeToCapsule, updateCapsuleStatus, incrementCapsuleCycles, logEvent } from '../services/db';
-import { unlockCapsule } from '../services/unlock';
+import { unlockCapsule, unlockNearest } from '../services/unlock';
 import { logout } from '../services/auth';
 import { estimateCO2 } from '../services/nfc';
 import { useAuth } from '../hooks/useAuth';
@@ -20,6 +20,7 @@ export function ScanResultScreen() {
   const { capsuleId } = route.params;
   const [capsule, setCapsule] = useState<Capsule | null>(null);
   const [unlocking, setUnlocking] = useState(false);
+  const [gpsUnlocking, setGpsUnlocking] = useState(false);
 
   useEffect(() => { getCapsule(capsuleId).then(setCapsule); }, [capsuleId]);
 
@@ -28,6 +29,14 @@ export function ScanResultScreen() {
     const result = await unlockCapsule(capsuleId);
     setUnlocking(false);
     if (result.success) Alert.alert('Unlocked', 'Capsule unlocked for 3 seconds.');
+    else Alert.alert('Cannot unlock', result.reason);
+  }
+
+  async function handleGpsUnlock() {
+    setGpsUnlocking(true);
+    const result = await unlockNearest();
+    setGpsUnlocking(false);
+    if (result.success) Alert.alert('Unlocked', 'Capsule unlocked via GPS.');
     else Alert.alert('Cannot unlock', result.reason);
   }
 
@@ -70,6 +79,7 @@ export function ScanResultScreen() {
       <SectionHeader title="Actions" />
       <View style={ss.actions}>
         {canUnlock && <Button label="Unlock capsule" onPress={handleUnlock} loading={unlocking} fullWidth />}
+        <Button label="Unlock nearest (GPS)" onPress={handleGpsUnlock} loading={gpsUnlocking} variant="outline" fullWidth />
         {needsRegen && <Button label="Submit for regeneration" onPress={() => navigation.navigate('RegenWorkflow', { capsuleId })} variant="outline" fullWidth />}
         <Button label="View full history" onPress={() => navigation.navigate('History', { capsuleId })} variant="outline" fullWidth />
       </View>
