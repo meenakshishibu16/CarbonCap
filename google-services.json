@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1040765617489",
+    "project_id": "carbon-capture-app",
+    "storage_bucket": "carbon-capture-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1040765617489:android:b6326b294aef14a8c4bf70",
+        "android_client_info": {
+          "package_name": "com.carboncap.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCduiaPxkf8qfdkXNtJOaes-yDcyKtKlsw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
